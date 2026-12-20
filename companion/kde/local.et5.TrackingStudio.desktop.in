@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Tobii Tracking Studio
+GenericName=Eye and Head Tracking
+Comment=Align and calibrate the Tobii Eye Tracker 5 and check gaze accuracy
+Icon=local.et5.TrackingStudio
+Exec="@LAUNCHER@" --live-dp2
+Terminal=false
+StartupNotify=true
+Categories=Utility;
+Keywords=Tobii;ET5;Eye Tracker;Head Tracking;Gaze;Calibration;
+Actions=Simulator;
+
+[Desktop Action Simulator]
+Name=Launch Simulator
+Exec="@LAUNCHER@" --simulate

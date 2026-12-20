@@ -1,0 +1,2 @@
+# Tobii Eye Tracker 5. Let logind grant access to the active local user.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2104", ATTR{idProduct}=="0313", TAG+="uaccess"

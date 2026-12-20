@@ -1,0 +1,15 @@
+[package]
+name = "et5-companion"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+et5-lab = { path = ".." }
+wayland-client = "=0.31.15"
+wayland-protocols-wlr = { version = "=0.3.12", features = ["client"] }
+rustix = { version = "=1.1.6", features = ["fs", "process"] }
+eframe = { version = "=0.38.0", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+
+[profile.dev]
+debug = 0
