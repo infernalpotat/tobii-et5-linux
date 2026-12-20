@@ -199,3 +199,11 @@ Public observations informed this implementation. The stand-in client can share 
 - [ET5 USB transport observations](https://github.com/simonvc/tobii_ffg/blob/main/PROTOCOL.md), [TTP and gaze field notes](https://github.com/Aetherall/tobiifree/blob/main/driver/src/tobiifree_core.zig) and [typed field descriptions](https://github.com/Aetherall/tobiifree/blob/main/driver/src/tlv.zig)
 - [Star Citizen runtime architecture](https://github.com/njmill/tobii-linux/blob/main/docs/integrations/star-citizen-stock-tobii-runtime-architecture.md), [named pipe wire layout](https://github.com/njmill/tobii-linux/blob/main/tools/app/tobii-middleware-pipe-spy.c) and [TCP metadata descriptions](https://github.com/njmill/tobii-linux/blob/main/scripts/app/tobii-middleware-spy.py)
 - [libusb synchronous I/O](https://libusb.sourceforge.io/api-1.0/group__libusb__syncio.html), [Rust foreign bindings](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html), [FlatBuffers format](https://flatbuffers.dev/internals/) and [Windows named pipes](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createnamedpipea)
+
+## License
+
+Copyright © 2026 infernalpotat and contributors.
+
+You may redistribute and modify this project under the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 or, at your option, any later version (`GPL-3.0-or-later`).
+
+This project is distributed without any warranty, including the implied warranties of merchantability or fitness for a particular purpose. Third-party dependencies and fonts retain their own licenses.
