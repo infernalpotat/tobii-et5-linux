@@ -1,0 +1,54 @@
+name: Pull request tests
+
+on:
+  pull_request:
+    branches: [develop, release]
+    # Include retargeted PRs, even when the head commit hasn't changed.
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # GitHub's required check matches this job name.
+    name: ET5 Linux tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      # Arch supplies the Wine headers and import libraries used by wine/build.sh.
+      image: archlinux:base@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build and virtual desktop tools
+        run: |
+          pacman -Syu --noconfirm --needed \
+            git base-devel rust clang lld libusb wine \
+            dbus desktop-file-utils kdialog kwin mesa ttf-dejavu
+          dbus-uuidgen --ensure
+          useradd --create-home tester
+
+      - name: Check out the proposed merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run the full suite without hardware
+        run: |
+          # Only the tracked merge tree goes into the unprivileged test account.
+          git -c safe.directory="$GITHUB_WORKSPACE" archive HEAD |
+            runuser -u tester -- tar -x -C /home/tester
+          runuser -u tester -- env -i HOME=/home/tester PATH=/usr/bin \
+            LANG=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 bash -euo pipefail <<'TESTS'
+          cd "$HOME"
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path companion/Cargo.toml
+          bash check.sh
+          # The container cannot execute Arch's KWin with CAP_SYS_NICE.
+          # A fresh copy runs without file capabilities on the virtual display.
+          kwin_dir=$(mktemp -d)
+          install -m 755 /usr/bin/kwin_wayland "$kwin_dir/kwin_wayland"
+          PATH="$kwin_dir:$PATH" bash companion/check-overlay.sh
+          TESTS

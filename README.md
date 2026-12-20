@@ -159,6 +159,8 @@ During a display command the probe reports any recognised display-change notific
 
 ## Build and test without hardware
 
+The [ET5 Linux tests workflow](.github/workflows/pr-tests.yml) runs on pull requests targeting `develop` and `release`. It tests the proposed merge in an Arch Linux container on a GitHub-hosted runner. The job fetches locked dependencies, then runs `bash check.sh` and `bash companion/check-overlay.sh` as an unprivileged user. These checks use simulated tracker data, an isolated Wine prefix and a virtual KDE desktop. They do not test a physical tracker or launch Star Citizen.
+
 Tested build environment is CachyOS x86-64, Rust 1.100.1, libusb 1.0.30, Clang/LLD 23 and Wine 11.23. The root driver has no Cargo dependencies. The separate companion build uses its locked, locally cached eframe 0.38.0 dependencies and needs an OpenGL desktop with Wayland or X11. A fresh machine will need the locked packages available before the offline build. The USB binding needs libusb 1.0.27 or newer with its development link. The Wine build uses Arch's header and import library locations in [wine/build.sh](wine/build.sh). The full checks also require Bash, Clippy, rustfmt, clang-format, coreutils and localhost socket access. The hardware script uses the ACL tools when a temporary grant is needed.
 
 ```bash
