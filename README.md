@@ -4,7 +4,9 @@ An independent, experimental Linux client for the Tobii Eye Tracker 5 (USB `2104
 
 **Start with the simulator.** Live mode currently assumes a 2560 × 1440 display measuring 597 × 336 mm, with the tracker mounted below it. The desktop overlay requires the output name `DP-2`. Live setup temporarily changes the tracker's display geometry. Read [display recovery](#check-the-display-after-an-interrupted-or-unverified-change) before connecting hardware.
 
-**Status** — Gaze and head movement have been observed on physical hardware. Accuracy and sustained tracking quality remain unverified. Head pitch is unavailable. The experimental Wine bridge has passed synthetic tests only. Star Citizen compatibility remains unverified.
+**Building your own driver?** Start with the [ET5 driver reference](docs/README.md). It includes example packets, the stream and field maps, display setup, and results from separate infrared and game experiments.
+
+**Status** — Gaze works on the tested ET5. Head turns can appear as roll, and pitch is unavailable. Accuracy and sustained tracking quality remain unverified. This version of the Wine bridge has synthetic test coverage. [Separate cockpit trials](docs/experiments.md#star-citizen-and-wine) used experimental builds.
 
 ## Quick start
 
@@ -179,7 +181,7 @@ For the separate overlay integration test, run `bash companion/check-overlay.sh`
 
 **Pitch is unavailable.** A rotation around the line through the two eyes cannot be recovered from their positions. The adapter marks that axis invalid. No camera stream is requested. True six-axis tracking would require another independent measurement.
 
-## Game test deferred
+## Experimental game bridge
 
 [Linux](src/game.rs) exposes an experimental subset of the tracker protocol on IPv4 loopback. [Wine](wine/adapter.c) receives a 28-byte motion record over standard input and serves discovery and head events through named pipes. The bridge uses a fictitious tracker ID and provisional capability flags. It reports the tested 597 × 336 mm DP-2 geometry to clients. The adapter uses the Wine primary display for pixel dimensions. Check that Wine identifies the intended screen. Device metadata, pipe registration, missing pitch and timing could prevent the real game from recognising or using the provider. There is no automatic prefix discovery, game launcher integration, reconnect or installation.
 
