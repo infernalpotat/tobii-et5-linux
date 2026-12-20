@@ -46,5 +46,9 @@ jobs:
           cargo fetch --locked
           cargo fetch --locked --manifest-path companion/Cargo.toml
           bash check.sh
-          bash companion/check-overlay.sh
+          # The container cannot execute Arch's KWin with CAP_SYS_NICE.
+          # A fresh copy runs without file capabilities on the virtual display.
+          kwin_dir=$(mktemp -d)
+          install -m 755 /usr/bin/kwin_wayland "$kwin_dir/kwin_wayland"
+          PATH="$kwin_dir:$PATH" bash companion/check-overlay.sh
           TESTS
